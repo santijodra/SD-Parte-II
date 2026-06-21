@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cambiar especialidad - Academia de Tenis Jodra</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <a href="/" class="brand-logo-link">
+                <img class="brand-logo" src="/images/escudo-jodra.png" alt="Logo Academia de Tenis Jodra">
+            </a>
+
+            <div>
+                <h1>Entrenador</h1>
+                <p>Actualización parcial de especialidad</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="form-card">
+            <h1>Cambiar especialidad</h1>
+
+            <div class="info-box">
+                <p>
+                    Vas a modificar únicamente la especialidad del entrenador:
+                    <strong th:text="${entrenador.nombre}"></strong>
+                </p>
+            </div>
+
+            <form th:action="@{/entrenadores/cambiar-especialidad/{id}(id=${entrenador.id})}" method="post">
+                <div class="form-group">
+                    <label for="especialidad">Nueva especialidad</label>
+                    <input 
+                        type="text" 
+                        id="especialidad" 
+                        name="especialidad" 
+                        th:value="${entrenador.especialidad}" 
+                        placeholder="Ejemplo: saque, volea, derecha, preparación física..."
+                        required>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Guardar especialidad</button>
+                    <a class="btn btn-secondary" href="/entrenadores">Volver al listado</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        Academia de Tenis Jodra · Entrenadores
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

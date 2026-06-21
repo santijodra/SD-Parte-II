@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario clase - Academia de Tenis Jodra</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <a href="/" class="brand-logo-link">
+                <img class="brand-logo" src="/images/escudo-jodra.png" alt="Logo Academia de Tenis Jodra">
+            </a>
+
+            <div>
+                <h1>Clase</h1>
+                <p>Organización de entrenamientos</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="form-card">
+            <h1>Formulario de clase</h1>
+
+            <p id="avisoEntrenador" style="display: none; color: #dc2626; font-weight: bold;">
+                Debes seleccionar un entrenador antes de guardar la clase.
+            </p>
+
+            <form action="/clases/guardar" method="post" onsubmit="return validarEntrenador();">
+                <input type="hidden" name="id" th:value="${clase.id}">
+
+                <div class="form-group">
+                    <label for="titulo">Título</label>
+                    <input 
+                        type="text" 
+                        id="titulo" 
+                        name="titulo" 
+                        th:value="${clase.titulo}" 
+                        placeholder="Ejemplo: Clase de saque avanzado"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nivel">Nivel</label>
+                    <input 
+                        type="text" 
+                        id="nivel" 
+                        name="nivel" 
+                        th:value="${clase.nivel}" 
+                        placeholder="Ejemplo: principiante, intermedio, avanzado..."
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="duracionMinutos">Duración en minutos</label>
+                    <input 
+                        type="number" 
+                        id="duracionMinutos" 
+                        name="duracionMinutos" 
+                        th:value="${clase.duracionMinutos}" 
+                        min="15"
+                        max="180"
+                        step="15"
+                        placeholder="Ejemplo: 60"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pista">Pista</label>
+                    <input 
+                        type="text" 
+                        id="pista" 
+                        name="pista" 
+                        th:value="${clase.pista}" 
+                        placeholder="Ejemplo: Pista 1, Pista central, Pista tierra batida..."
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="idEntrenador">Entrenador asignado</label>
+
+                    <select 
+                        id="idEntrenador" 
+                        name="idEntrenador"
+                        style="width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px;">
+                        
+                        <option value="" th:selected="${clase.entrenador == null}">
+                            Selecciona un entrenador
+                        </option>
+
+                        <option 
+                            th:each="entrenador : ${entrenadores}"
+                            th:value="${entrenador.id}"
+                            th:text="${entrenador.nombre + ' - ' + entrenador.especialidad}"
+                            th:selected="${clase.entrenador != null and clase.entrenador.id == entrenador.id}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Jugadores inscritos</label>
+
+                    <div style="
+                        background: #f8fafc;
+                        border: 1px solid #cbd5e1;
+                        border-radius: 12px;
+                        padding: 12px;
+                    ">
+                        <p th:if="${#lists.isEmpty(jugadores)}" style="margin: 0; color: #64748b;">
+                            Todavía no hay jugadores creados. Primero crea algún jugador para poder inscribirlo en una clase.
+                        </p>
+
+                        <div th:each="jugador : ${jugadores}" style="
+                            display: grid;
+                            grid-template-columns: 22px auto;
+                            align-items: center;
+                            column-gap: 10px;
+                            margin-bottom: 10px;
+                        ">
+                            <input 
+                                type="checkbox"
+                                name="idsJugadores"
+                                th:id="${'jugador-' + jugador.id}"
+                                th:value="${jugador.id}"
+                                th:checked="${clase.jugadores != null and clase.jugadores.contains(jugador)}"
+                                style="
+                                    width: 18px !important;
+                                    height: 18px !important;
+                                    margin: 0 !important;
+                                    padding: 0 !important;
+                                    display: inline-block !important;
+                                    position: static !important;
+                                ">
+
+                            <label 
+                                th:for="${'jugador-' + jugador.id}"
+                                th:text="${jugador.nombre + ' - ' + jugador.nivel}"
+                                style="
+                                    margin: 0 !important;
+                                    padding: 0 !important;
+                                    display: inline-block !important;
+                                    width: auto !important;
+                                    font-weight: bold;
+                                    color: #0f172a;
+                                    cursor: pointer;
+                                ">
+                            </label>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 8px; color: #64748b; font-size: 14px;">
+                        Puedes marcar uno, varios o ningún jugador. Los jugadores son opcionales.
+                    </p>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Guardar clase</button>
+                    <a class="btn btn-secondary" href="/clases">Volver al listado</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        Academia de Tenis Jodra · Clases
+    </footer>
+
+    <script>
+        function validarEntrenador() {
+            const entrenador = document.getElementById("idEntrenador");
+            const aviso = document.getElementById("avisoEntrenador");
+
+            if (entrenador.value === "") {
+                aviso.style.display = "block";
+                entrenador.style.border = "2px solid #dc2626";
+                entrenador.focus();
+                return false;
+            }
+
+            aviso.style.display = "none";
+            entrenador.style.border = "1px solid #cbd5e1";
+            return true;
+        }
+    </script>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

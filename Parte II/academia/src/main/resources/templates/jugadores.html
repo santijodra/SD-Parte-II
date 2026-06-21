@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Jugadores - Academia de Tenis Jodra</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <a href="/" class="brand-logo-link">
+                <img class="brand-logo" src="/images/escudo-jodra.png" alt="Logo Academia de Tenis Jodra">
+            </a>
+
+            <div>
+                <h1>Jugadores</h1>
+                <p>Alumnos inscritos en la academia</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Gestión de jugadores</h2>
+            <p>
+                Administra los jugadores inscritos en la academia, consulta su nivel
+                y actualiza parcialmente su progresión deportiva.
+            </p>
+        </section>
+
+        <section class="card">
+            <div class="actions">
+                <a class="btn btn-secondary" href="/">Volver al inicio</a>
+                <a class="btn btn-primary" href="/jugadores/nuevo">Crear nuevo jugador</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Nivel</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="jugador : ${jugadores}">
+                            <td th:text="${jugador.id}"></td>
+                            <td th:text="${jugador.nombre}"></td>
+                            <td th:text="${jugador.email}"></td>
+                            <td th:text="${jugador.telefono}"></td>
+                            <td th:text="${jugador.nivel}"></td>
+                            <td>
+                                <a th:href="@{/jugadores/editar/{id}(id=${jugador.id})}">
+                                    Editar
+                                </a>
+                                |
+                                <a th:href="@{/jugadores/cambiar-nivel/{id}(id=${jugador.id})}">
+                                    Cambiar nivel
+                                </a>
+                                |
+                                <a th:href="@{/jugadores/eliminar/{id}(id=${jugador.id})}">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        Academia de Tenis Jodra · Jugadores
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

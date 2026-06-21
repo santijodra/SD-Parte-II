@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cambiar pista - Academia de Tenis Jodra</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <a href="/" class="brand-logo-link">
+                <img class="brand-logo" src="/images/escudo-jodra.png" alt="Logo Academia de Tenis Jodra">
+            </a>
+
+            <div>
+                <h1>Clase</h1>
+                <p>Actualización parcial de pista</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="form-card">
+            <h1>Cambiar pista</h1>
+
+            <div class="info-box">
+                <p>
+                    Vas a modificar únicamente la pista de la clase:
+                    <strong th:text="${clase.titulo}"></strong>
+                </p>
+            </div>
+
+            <form th:action="@{/clases/cambiar-pista/{id}(id=${clase.id})}" method="post">
+                <div class="form-group">
+                    <label for="pista">Nueva pista</label>
+                    <input 
+                        type="text" 
+                        id="pista" 
+                        name="pista" 
+                        th:value="${clase.pista}" 
+                        placeholder="Ejemplo: Pista 1, Pista central, Pista tierra batida..."
+                        required>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">Guardar pista</button>
+                    <a class="btn btn-secondary" href="/clases">Volver al listado</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        Academia de Tenis Jodra · Clases
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
